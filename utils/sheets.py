@@ -26,15 +26,15 @@ SCOPES = [
 def get_client() -> gspread.Client:
     """Авторизация в Google Sheets."""
     import json, os
-creds_json = os.getenv("GOOGLE_CREDENTIALS_JSON")
-if creds_json:
-    creds = Credentials.from_service_account_info(
-        json.loads(creds_json), scopes=SCOPES
-    )
-else:
-    creds = Credentials.from_service_account_file(
-        GOOGLE_CREDENTIALS_FILE, scopes=SCOPES
-    )
+    creds_json = os.getenv("GOOGLE_CREDENTIALS_JSON")
+    if creds_json:
+        creds = Credentials.from_service_account_info(
+            json.loads(creds_json), scopes=SCOPES
+        )
+    else:
+        creds = Credentials.from_service_account_file(
+            GOOGLE_CREDENTIALS_FILE, scopes=SCOPES
+        )
     return gspread.authorize(creds)
 
 
